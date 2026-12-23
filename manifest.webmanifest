@@ -1,0 +1,10 @@
+{
+  "name": "Rule34 Tag Manager",
+  "short_name": "Tag Manager",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090a0f",
+  "theme_color": "#090a0f",
+  "description": "Private Tag-Verwaltung für Rule34-Posts",
+  "icons": []
+}

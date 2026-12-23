@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tag Manager">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Rule34 Tag Manager</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">PRIVATE TOOL · VERSION 0.1</div><h1>Tag Manager</h1></div>
+    <button class="icon-btn" id="settingsBtn" aria-label="Einstellungen">⚙</button>
+  </header>
+
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab active" data-tab="posts">Posts</button>
+    <button class="tab" data-tab="presets">Tag-Presets</button>
+    <button class="tab" data-tab="settings">Setup</button>
+  </nav>
+
+  <main>
+    <section id="posts" class="view active">
+      <div class="section-head">
+        <div><h2>Deine Arbeitsliste</h2><p>Posts hinzufügen und Tags vorbereiten.</p></div>
+        <button class="primary small" id="addPostBtn">＋ Post</button>
+      </div>
+      <div class="notice"><strong>Prototyp:</strong> Tags werden aktuell lokal in dieser App verwaltet. Es werden noch keine Änderungen an Rule34.xxx gesendet.</div>
+      <div class="toolbar">
+        <span id="selectionCount">0 ausgewählt</span>
+        <button class="quiet" id="selectAllBtn">Alle auswählen</button>
+        <button class="quiet" id="clearSelectionBtn">Auswahl löschen</button>
+      </div>
+      <div id="postList" class="post-list"></div>
+      <div class="bulk-panel">
+        <div><strong>Mehrfachbearbeitung</strong><p id="bulkHint">Posts markieren, dann Tags auswählen.</p></div>
+        <div id="bulkTags" class="chips"></div>
+        <button class="primary" id="applyBulkBtn" disabled>Tags lokal anwenden</button>
+      </div>
+    </section>
+
+    <section id="presets" class="view">
+      <div class="section-head"><div><h2>Tag-Presets</h2><p>Sammlungen erstellen und kombinieren.</p></div><button class="primary small" id="newPresetBtn">＋ Neu</button></div>
+      <div id="presetList" class="preset-list"></div>
+      <div class="panel">
+        <h3>Individuelle Tags</h3>
+        <p>Diese Tags kannst du zusätzlich zu einem Preset auswählen.</p>
+        <div class="inline-form"><input id="customTagInput" placeholder="z. B. blue_eyes" autocomplete="off"><button class="primary" id="addCustomTagBtn">Hinzufügen</button></div>
+        <div id="customTagList" class="chips"></div>
+      </div>
+    </section>
+
+    <section id="settings" class="view">
+      <h2>Setup</h2>
+      <div class="panel">
+        <h3>Rule34-Verbindung</h3>
+        <p>Die offizielle API benötigt eine persönliche API-ID und einen API-Schlüssel. Diese Version verbindet sich noch nicht mit dem Dienst. Bitte gib deine Zugangsdaten hier noch nicht ein.</p>
+        <a class="link" href="https://rule34.xxx/index.php?page=account&s=options" target="_blank" rel="noopener">Rule34-Kontoeinstellungen öffnen ↗</a>
+      </div>
+      <div class="panel">
+        <h3>Lokale Daten</h3>
+        <p>Presets, eigene Tags und deine Arbeitsliste bleiben in diesem Browser auf diesem Gerät gespeichert.</p>
+        <button class="secondary" id="exportBtn">Backup als JSON exportieren</button>
+        <label class="secondary file-label">Backup importieren<input type="file" id="importFile" accept="application/json"></label>
+        <button class="danger" id="resetBtn">Alle lokalen Daten löschen</button>
+      </div>
+      <div class="panel">
+        <h3>Installation auf dem iPhone</h3>
+        <ol><li>Diese App muss über eine HTTPS-Adresse geöffnet werden.</li><li>In Safari auf „Teilen“ tippen.</li><li>„Zum Home-Bildschirm“ wählen.</li></ol>
+        <p class="muted">Eine heruntergeladene ZIP-Datei allein lässt sich nicht als iPhone-App installieren. Die Dateien müssen zuerst über einen HTTPS-Webhost bereitgestellt werden.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="postDialog">
+    <form method="dialog" id="postForm">
+      <div class="dialog-head"><h2>Post zur Arbeitsliste</h2><button class="icon-btn" value="cancel">✕</button></div>
+      <label>Post-ID oder URL<input id="postIdInput" required placeholder="z. B. 12345678"></label>
+      <label>Notiz (optional)<input id="postNoteInput" placeholder="z. B. später prüfen"></label>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Abbrechen</button><button class="primary" id="savePostBtn" value="default">Hinzufügen</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="presetDialog">
+    <form method="dialog" id="presetForm">
+      <div class="dialog-head"><h2 id="presetDialogTitle">Neues Preset</h2><button class="icon-btn" value="cancel">✕</button></div>
+      <label>Name<input id="presetNameInput" required placeholder="z. B. Favoriten"></label>
+      <label>Tags, durch Kommas getrennt<textarea id="presetTagsInput" rows="4" placeholder="favorite, highres, blue_eyes"></textarea></label>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Abbrechen</button><button class="primary" id="savePresetBtn" value="default">Speichern</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
